@@ -11,6 +11,7 @@ public class WorldGenerator : MonoBehaviour
     private void Start()
     {
         WorldData worldData = new WorldData();
+        PlaneGenerator planeGenerator = new PlaneGenerator();
 
         foreach (IWorldGenerationStep step in _generationSteps)
         {
@@ -18,6 +19,9 @@ public class WorldGenerator : MonoBehaviour
         }
 
 
-
+        planeGenerator.Generate(worldData, _generationSettings);
+        planeGenerator.Generate(worldData, _generationSettings);
+        planeGenerator.Generate(worldData, _generationSettings);
+        planeGenerator.Generate(worldData, _generationSettings);
     }
 }
