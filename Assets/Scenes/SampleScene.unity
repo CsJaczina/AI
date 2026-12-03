@@ -417,8 +417,11 @@ MonoBehaviour:
   _meshRenderer: {fileID: 412033326}
   _material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
   _meshFilter: {fileID: 412033325}
-  _resolution: 8
-  _yOffsetRange: 0.1
+  _seed: 123
+  _height: 1
+  _width: 1
+  _resolution: 100
+  _yOffsetRange: 0.01
 --- !u!33 &412033325
 MeshFilter:
   m_ObjectHideFlags: 0
