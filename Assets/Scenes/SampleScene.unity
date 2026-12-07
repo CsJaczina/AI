@@ -486,6 +486,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a66f7d4e65d0961449a99e68f244fb6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerator
+  _meshFilter: {fileID: 412033325}
+  _meshFilter1: {fileID: 0}
+  _material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
+  _meshRenderer: {fileID: 412033326}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
