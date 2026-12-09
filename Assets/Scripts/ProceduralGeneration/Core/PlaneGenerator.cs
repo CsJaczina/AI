@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlaneGenerator : IWorldGenerationStep
 {
-    
+
     public void Generate(WorldData meshData, GenerationSettings generationSettings)
     {
         //Mesh mesh = new Mesh();
@@ -13,13 +13,15 @@ public class PlaneGenerator : IWorldGenerationStep
         int height = generationSettings.Height;
         float yOffsetRange = generationSettings.YOffsetRange;
 
-        
+
         int resSquared = resolution * resolution;
         int resMinusOne = resolution - 1;
         int resMinusOneSquared = resMinusOne * resMinusOne;
 
         Vector3[] verts = new Vector3[resSquared];
-        int[] indexes = new int[resMinusOneSquared * 2 * 3]; //indexes for the vertexes the triangles use 
+        int[] indexes = new int[resMinusOneSquared * 2 * 3]; //indexes for the vertexes the triangles use
+                                                             //
+        Vector2[] uvs = new Vector2[verts.Length];
 
         int triIndex = 0;
 
@@ -30,6 +32,11 @@ public class PlaneGenerator : IWorldGenerationStep
                 verts[i].x = (x / (float)resMinusOne - 0.5f) * width;
                 verts[i].z = (y / (float)resMinusOne - 0.5f) * height;
                 verts[i].y = Random.Range(yOffsetRange * -1, yOffsetRange);
+
+                uvs[y] = new Vector2(0, 0);
+                uvs[y + 1] = new Vector2(0, 1);
+                uvs[y + 2] = new Vector2(1, 1);
+                uvs[y + 3] = new Vector2(1, 0);
 
                 if (y < resMinusOne && x < resMinusOne) // puts the triangles
                 {
@@ -46,12 +53,13 @@ public class PlaneGenerator : IWorldGenerationStep
             }
         }
 
-        
+
 
         meshData.Mesh.Clear();
         meshData.Mesh.SetVertices(verts);
-        meshData.Mesh.SetTriangles(indexes,0);
+        meshData.Mesh.SetTriangles(indexes, 0);
         meshData.Mesh.RecalculateNormals();
+        meshData.Mesh.uv= uvs;
 
         //mesh.Clear();
         //mesh.SetVertices(verts);

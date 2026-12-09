@@ -4,11 +4,11 @@ using UnityEngine;
 public class GenerationSettings
 {
     public int Seed { get; set; }
-    public int Height;
-    public int Width;
-    public int Resolution;
-    public float YOffsetRange;
-    public Vector3 Position;
+    public int Height = 10;
+    public int Width = 10;
+    public int Resolution = 100;
+    public float YOffsetRange = 0.1f;
+    public Vector3 Position = new Vector3(0,0,0);
 
     public Material Material;
 

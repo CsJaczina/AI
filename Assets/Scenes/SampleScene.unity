@@ -486,10 +486,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a66f7d4e65d0961449a99e68f244fb6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerator
-  _meshFilter: {fileID: 412033325}
-  _meshFilter1: {fileID: 0}
+  _generationSettings:
+    Height: 1
+    Width: 1
+    Resolution: 100
+    YOffsetRange: 0.2
+    Position: {x: 0, y: 0, z: 0}
+    Material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
+  _prefab: {fileID: 5551105554523024084, guid: 508c974cadb6e5b449d4ea7420991d21, type: 3}
   _material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
-  _meshRenderer: {fileID: 412033326}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,14 +575,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8155f528b36a574a826542553f15477, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Temp
-  _meshRenderer: {fileID: 1226254118}
-  _material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
-  _meshFilter: {fileID: 1226254117}
-  _seed: 123
-  _height: 3
-  _width: 3
-  _resolution: 8
-  _yOffsetRange: 0.03
 --- !u!33 &1226254117
 MeshFilter:
   m_ObjectHideFlags: 0
