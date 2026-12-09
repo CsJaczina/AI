@@ -31,10 +31,10 @@ public class WorldGenerator : MonoBehaviour
 
         planeGenerator.Generate(worldData, _generationSettings, 0);
         _meshFilter.sharedMesh = worldData.meshList[0];
-        Debug.Log("first");
-        planeGenerator.Generate(worldData, _generationSettings, 10);
-        _meshFilter.sharedMesh = worldData.meshList[1];
-        Debug.Log("second");
+        //Debug.Log("first");
+        //planeGenerator.Generate(worldData, _generationSettings, 10);
+        //_meshFilter.sharedMesh = worldData.meshList[1];
+        //Debug.Log("second");
         //planeGenerator.Generate(worldData, _generationSettings);
         //Debug.Log("third");
         //planeGenerator.Generate(worldData, _generationSettings);
