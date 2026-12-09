@@ -486,11 +486,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a66f7d4e65d0961449a99e68f244fb6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerator
-  _generationSettings:
-    Height: 1
-    Width: 1
-    Resolution: 100
-    YOffsetRange: 0.2
+  _generationSettingsList:
+  - Height: 2
+    Width: 4
+    Resolution: 10
+    YOffsetRange: 0
     Position: {x: 0, y: 0, z: 0}
     Material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
   _prefab: {fileID: 5551105554523024084, guid: 508c974cadb6e5b449d4ea7420991d21, type: 3}

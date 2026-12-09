@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class WorldGenerator : MonoBehaviour
 {
-    [SerializeField] private GenerationSettings _generationSettings;
-
+    //[SerializeField] private GenerationSettings _generationSettings;
+    [SerializeField] private List<GenerationSettings> _generationSettingsList;
     [SerializeField] private GameObject _prefab;
     [SerializeField] private Material _material;
 
@@ -16,7 +16,9 @@ public class WorldGenerator : MonoBehaviour
 
     private void Start()
     {
-        _generationSettings = new GenerationSettings();
+        //_worldData.objectList = new List<GameObject>();
+        //_worldData.meshList = new List<Mesh>();
+        _worldData.Mesh = new Mesh();
 
 
         //foreach (IWorldGenerationStep step in _generationSteps)
@@ -24,31 +26,33 @@ public class WorldGenerator : MonoBehaviour
         //    step.Generate(worldData, _generationSettings);
         //}
 
-
-        //planeInstance = Instantiate(_prefab, _generationSettings.Position, Quaternion.identity);
-
-        //planeInstance.GetComponent<MeshRenderer>().sharedMaterial = _material;
-        //planeInstance.GetComponent<MeshFilter>().sharedMesh = worldData.Mesh;
-
-        //planeGenerator.Generate(worldData, _generationSettings);
-
-        //Debug.Log("first");
-
         GeneratePlane();
     }
 
     private void GeneratePlane()
     {
-        _worldData.meshList = new List<GameObject>();
-        _worldData.Mesh = new Mesh();
-        GameObject planeInstance = new GameObject();
+        if (_generationSettingsList != null)
+        {
 
-        planeInstance = Instantiate(_prefab, _generationSettings.Position, Quaternion.identity);
+            for (int i = 0; i < _generationSettingsList.Count; i++)
+            {
+                if (_generationSettingsList[i] != null)
+                {
 
-        planeInstance.GetComponent<MeshRenderer>().sharedMaterial = _material;
-        planeInstance.GetComponent<MeshFilter>().sharedMesh = _worldData.Mesh;
+                    GameObject planeInstance;
 
-        _planeGenerator.Generate(_worldData, _generationSettings);
+                    planeInstance = Instantiate(_prefab, _generationSettingsList[i].Position, Quaternion.identity);
+
+                    planeInstance.GetComponent<MeshRenderer>().sharedMaterial = _material;
+
+                    _planeGenerator.Generate(_worldData, _generationSettingsList[i]);
+
+                    planeInstance.GetComponent<MeshFilter>().sharedMesh = _worldData.meshList[i];
+
+                    _worldData.objectList.Add(planeInstance);
+                }
+            }
+        }
     }
 
 }

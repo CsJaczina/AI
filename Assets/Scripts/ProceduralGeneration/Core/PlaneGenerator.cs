@@ -6,7 +6,7 @@ public class PlaneGenerator : IWorldGenerationStep
 
     public void Generate(WorldData meshData, GenerationSettings generationSettings)
     {
-        //Mesh mesh = new Mesh();
+        Mesh mesh = new Mesh();
 
         int resolution = generationSettings.Resolution;
         int width = generationSettings.Width;
@@ -55,16 +55,19 @@ public class PlaneGenerator : IWorldGenerationStep
 
 
 
-        meshData.Mesh.Clear();
-        meshData.Mesh.SetVertices(verts);
-        meshData.Mesh.SetTriangles(indexes, 0);
-        meshData.Mesh.RecalculateNormals();
-        meshData.Mesh.uv= uvs;
+        //meshData.Mesh.Clear();
+        //meshData.Mesh.SetVertices(verts);
+        //meshData.Mesh.SetTriangles(indexes, 0);
+        //meshData.Mesh.RecalculateNormals();
+        //meshData.Mesh.uv = uvs;
 
-        //mesh.Clear();
-        //mesh.SetVertices(verts);
-        //mesh.SetTriangles(indexes, 0);
-        //mesh.RecalculateNormals();
+        mesh.Clear();
+        mesh.SetVertices(verts);
+        mesh.SetTriangles(indexes, 0);
+        mesh.RecalculateNormals();
+        mesh.uv = uvs;
+
+        meshData.meshList.Add(mesh);
 
 
     }
