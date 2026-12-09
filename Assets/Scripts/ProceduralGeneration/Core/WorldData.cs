@@ -3,6 +3,6 @@ using UnityEngine;
 
 public class WorldData
 {
-    public List<Mesh> meshList { get; set; }
+    public List<GameObject> meshList { get; set; }
     public Mesh Mesh {  get; set; }
 }
