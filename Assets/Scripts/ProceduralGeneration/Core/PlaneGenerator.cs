@@ -33,10 +33,8 @@ public class PlaneGenerator : IWorldGenerationStep
                 verts[i].z = (y / (float)resMinusOne - 0.5f) * height;
                 verts[i].y = Random.Range(yOffsetRange * -1, yOffsetRange);
 
-                uvs[y] = new Vector2(0, 0);
-                uvs[y + 1] = new Vector2(0, 1);
-                uvs[y + 2] = new Vector2(1, 1);
-                uvs[y + 3] = new Vector2(1, 0);
+                uvs[i].x = (x / (float)resMinusOne) / height;
+                uvs[i].y = (y / (float)resMinusOne) / width;
 
                 if (y < resMinusOne && x < resMinusOne) // puts the triangles
                 {

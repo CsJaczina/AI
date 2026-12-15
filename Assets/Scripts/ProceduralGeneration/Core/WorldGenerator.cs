@@ -7,7 +7,6 @@ public class WorldGenerator : MonoBehaviour
     //[SerializeField] private GenerationSettings _generationSettings;
     [SerializeField] private List<GenerationSettings> _generationSettingsList;
     [SerializeField] private GameObject _prefab;
-    [SerializeField] private Material _material;
 
     WorldData _worldData = new WorldData();
     PlaneGenerator _planeGenerator = new PlaneGenerator();
@@ -43,7 +42,7 @@ public class WorldGenerator : MonoBehaviour
 
                     planeInstance = Instantiate(_prefab, _generationSettingsList[i].Position, Quaternion.identity);
 
-                    planeInstance.GetComponent<MeshRenderer>().sharedMaterial = _material;
+                    planeInstance.GetComponent<MeshRenderer>().sharedMaterial = _generationSettingsList[i].Material;
 
                     _planeGenerator.Generate(_worldData, _generationSettingsList[i]);
 

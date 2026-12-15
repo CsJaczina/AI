@@ -396,7 +396,7 @@ GameObject:
   - component: {fileID: 412033325}
   - component: {fileID: 412033328}
   m_Layer: 0
-  m_Name: PlaneGenerator
+  m_Name: WorldGenerator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -487,14 +487,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerator
   _generationSettingsList:
-  - Height: 2
-    Width: 4
-    Resolution: 10
+  - Height: 1
+    Width: 2
+    Resolution: 2
     YOffsetRange: 0
     Position: {x: 0, y: 0, z: 0}
-    Material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
+    Material: {fileID: 2100000, guid: 13a9398f97d5e234fa977d6e3cfe039c, type: 2}
   _prefab: {fileID: 5551105554523024084, guid: 508c974cadb6e5b449d4ea7420991d21, type: 3}
-  _material: {fileID: 2100000, guid: 080bb6538065b6441b2cb8071a8fd2df, type: 2}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
