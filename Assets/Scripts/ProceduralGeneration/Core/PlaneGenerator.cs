@@ -25,6 +25,30 @@ public class PlaneGenerator : IWorldGenerationStep
 
         int triIndex = 0;
 
+        float uvXSetter;
+        float uvYSetter;
+
+        if (height > width)
+        {
+            uvYSetter = 1;
+
+            uvXSetter = (float)width / (float)height;
+        }
+        else if (height < width)
+        {
+            uvXSetter = 1;
+
+            uvYSetter = (float)height / (float)width;
+        }
+        else
+        {
+            uvYSetter = 1;
+            uvXSetter = 1;
+        }
+
+        Debug.Log(uvYSetter);
+        Debug.Log(uvXSetter);
+
         for (int y = 0, i = 0; y < resolution; y++)
         {
             for (int x = 0; x < resolution; x++, i++)
@@ -33,8 +57,8 @@ public class PlaneGenerator : IWorldGenerationStep
                 verts[i].z = (y / (float)resMinusOne - 0.5f) * height;
                 verts[i].y = Random.Range(yOffsetRange * -1, yOffsetRange);
 
-                uvs[i].x = (x / (float)resMinusOne) / height;
-                uvs[i].y = (y / (float)resMinusOne) / width;
+                uvs[i].x = (x / (float)resMinusOne) * uvXSetter;
+                uvs[i].y = (y / (float)resMinusOne) * uvYSetter;
 
                 if (y < resMinusOne && x < resMinusOne) // puts the triangles
                 {
