@@ -1,89 +1,255 @@
 using UnityEngine;
 
-//public class Temp : MonoBehaviour, IWorldGenerationStep
-//{
-//    [SerializeField] private MeshRenderer _meshRenderer;
-//    [SerializeField] private Material _material;
-//    [SerializeField] private MeshFilter _meshFilter;
-//    [SerializeField] private int _seed;
-//    [SerializeField] private int _height;
-//    [SerializeField] private int _width;
+public class Temp : MonoBehaviour
+{
 
+    #region Faces
 
-//    private WorldData _planeData;
-//    private GenerationSettings _seedGeneration;
+    private enum EnumFace
+    {
+        ABCD_front = 0,
+        EFGH_back = 6,
+        BFGC_top = 12,
+        AEHD_front = 18,
+        AEFG_left = 24,
+        DHGC_right = 30,
+    }
 
-//    [SerializeField] private int _resolution;
-//    [SerializeField] private float _yOffsetRange;
+    #endregion
 
+    #region Verts
 
-//    private void Awake()
-//    {
-//        SeedGenerator();
+    Vector3 a = new Vector3(0, 0, 0);
+    Vector3 b = new Vector3(0, 1, 0);
+    Vector3 c = new Vector3(1, 1, 0);
+    Vector3 d = new Vector3(1, 0, 0);
+    Vector3 e = new Vector3(0, 0, 1);
+    Vector3 f = new Vector3(0, 1, 1);
+    Vector3 g = new Vector3(1, 1, 1);
+    Vector3 h = new Vector3(1, 0, 1);
 
-//        _meshRenderer.sharedMaterial = _material;
-
-
-
-//        _planeData = new WorldData();
-//        _seedGeneration = new GenerationSettings();
-
-
-//        _planeData.Mesh = new Mesh();
-//        _meshFilter.sharedMesh = _planeData.Mesh;
-
-//        _seedGeneration.Seed = _seed;
-
-//        Generate(_planeData, _seedGeneration);
-
-//    }
+    #endregion
 
     
-//    private void SeedGenerator()
-//    {
-//        UnityEngine.Random.InitState(_seed);
+    #region --- helper ---
+    private enum enumQuad
+    {
+        ABDC_back = 0,      //each quad has 2 triangles, 6 verts
+        EFHG_front = 6,
+        EFBA_top = 12,
+        GHCD_bottom = 18,
+        EAGC_left = 24,
+        FBDH_right = 30,
+    }
+    private static class Point
+    {
+        public static Vector3 A = new Vector3(0, OFFSET, 0);
+        public static Vector3 B = new Vector3(OFFSET, OFFSET, 0);
+        public static Vector3 C = new Vector3(0, 0, 0);
+        public static Vector3 D = new Vector3(OFFSET, 0, 0);
+        public static Vector3 E = new Vector3(0, OFFSET, OFFSET);
+        public static Vector3 F = new Vector3(OFFSET, OFFSET, OFFSET);
+        public static Vector3 G = new Vector3(0, 0, OFFSET);
+        public static Vector3 H = new Vector3(OFFSET, 0, OFFSET);
+    }
+    #endregion
 
-//        System.Random rng = new System.Random(_seed);
-//    }
+    /*
+        E ---------- F
+        |    A --------- B
+        |    |       |   |
+        |    |       |   |
+        G ---|------ H   |
+             C --------- D
 
-//    public void Generate(WorldData meshData, GenerationSettings seedGeneration)
-//    {
-//        int resSquared = _resolution * _resolution;
-//        int resMinusOne = _resolution - 1;
-//        int resMinusOneSquared = resMinusOne * resMinusOne;
+        C is the origin point for the mesh
+    */
 
-//        Vector3[] verts = new Vector3[resSquared];
-//        int[] indexes = new int[resMinusOneSquared * 2 * 3]; //indexes for the vertexes the triangles use 
+    private const float OFFSET = 1f;
 
-//        int triIndex = 0;
+    public Material material;
+    private Vector3[] vertices = new Vector3[36]; //triangle 3, quad 6, cube 36
+    private int[] triangles = new int[36];
+    private Vector2[] uv = new Vector2[36];
 
-//        for (int y = 0, i = 0; y < _resolution; y++)
-//        {
-//            for (int x = 0; x < _resolution; x++, i++)
-//            {
-//                verts[i].x = (x / (float)resMinusOne - 0.5f) * _width;
-//                verts[i].z = (y / (float)resMinusOne - 0.5f) * _height;
-//                verts[i].y = Random.Range(_yOffsetRange * -1, _yOffsetRange);
+    private void Start()
+    {
+        DefineMeshData();
+        Mesh mesh = GetMesh();
+        SetMesh(mesh);
+    }
+    private void DefineMeshData()
+    {
+        foreach (enumQuad code in System.Enum.GetValues(typeof(enumQuad)))
+        {
+            DefineQuad(code);
+        }
+    }
+    private Mesh GetMesh()
+    {
+        Mesh mesh = null;
+        MeshFilter mf = this.gameObject.AddComponent<MeshFilter>();
+        MeshRenderer mr = this.gameObject.AddComponent<MeshRenderer>();
+        mr.material = material;
+        if (Application.isEditor == true)
+        {
+            mesh = mf.sharedMesh;
+            if (mesh == null)
+            {
+                mf.sharedMesh = new Mesh();
+                mesh = mf.sharedMesh;
+            }
+        }
+        else
+        {
+            if (mesh == null)
+            {
+                mf.mesh = new Mesh();
+                mesh = mf.mesh;
+            }
+        }
 
-//                if (y < resMinusOne && x < resMinusOne) // puts the triangles
-//                {
-//                    indexes[triIndex + 0] = i;
-//                    indexes[triIndex + 1] = i + _resolution;
-//                    indexes[triIndex + 2] = i + _resolution + 1;
+        return mesh;
+    }
+    private void SetMesh(Mesh m)
+    {
+        m.Clear();
 
-//                    indexes[triIndex + 3] = i;
-//                    indexes[triIndex + 4] = i + _resolution + 1;
-//                    indexes[triIndex + 5] = i + 1;
+        m.vertices = vertices;
+        m.triangles = triangles;
+        m.uv = uv;
 
-//                    triIndex += 6;
-//                }
-//            }
-//        }
+        m.RecalculateNormals();
+        m.RecalculateBounds();
+        m.RecalculateTangents();
+    }
+    private void DefineQuad(enumQuad code)
+    {
+        switch (code)
+        {
+            case enumQuad.ABDC_back:
+                vertices[0] = Point.A; //ADC
+                vertices[1] = Point.D;
+                vertices[2] = Point.C;
+                vertices[3] = Point.A; //ABD
+                vertices[4] = Point.B;
+                vertices[5] = Point.D;
+                triangles[0] = 0;
+                triangles[1] = 1;
+                triangles[2] = 2;
+                triangles[3] = 3;
+                triangles[4] = 4;
+                triangles[5] = 5;
+                uv[0] = new Vector2(0, 1);
+                uv[1] = new Vector2(1, 0);
+                uv[2] = new Vector2(0, 0);
+                uv[3] = new Vector2(0, 1);
+                uv[4] = new Vector2(1, 1);
+                uv[5] = new Vector2(1, 0);
+                break;
+            case enumQuad.EFHG_front:
+                vertices[6] = Point.F; //FGH
+                vertices[7] = Point.G;
+                vertices[8] = Point.H;
+                vertices[9] = Point.F; //FEG
+                vertices[10] = Point.E;
+                vertices[11] = Point.G;
+                triangles[6] = 6;
+                triangles[7] = 7;
+                triangles[8] = 8;
+                triangles[9] = 9;
+                triangles[10] = 10;
+                triangles[11] = 11;
+                uv[6] = new Vector2(0, 1);
+                uv[7] = new Vector2(1, 0);
+                uv[8] = new Vector2(0, 0);
+                uv[9] = new Vector2(0, 1);
+                uv[10] = new Vector2(1, 1);
+                uv[11] = new Vector2(1, 0);
+                break;
+            case enumQuad.EFBA_top:
+                vertices[12] = Point.E; //EBA
+                vertices[13] = Point.B;
+                vertices[14] = Point.A;
+                vertices[15] = Point.E; //EFB
+                vertices[16] = Point.F;
+                vertices[17] = Point.B;
+                triangles[12] = 12;
+                triangles[13] = 13;
+                triangles[14] = 14;
+                triangles[15] = 15;
+                triangles[16] = 16;
+                triangles[17] = 17;
+                uv[12] = new Vector2(0, 1);
+                uv[13] = new Vector2(1, 0);
+                uv[14] = new Vector2(0, 0);
+                uv[15] = new Vector2(0, 1);
+                uv[16] = new Vector2(1, 1);
+                uv[17] = new Vector2(1, 0);
+                break;
+            case enumQuad.GHCD_bottom:
+                vertices[18] = Point.C; //CHG
+                vertices[19] = Point.H;
+                vertices[20] = Point.G;
+                vertices[21] = Point.C; //CDH
+                vertices[22] = Point.D;
+                vertices[23] = Point.H;
+                triangles[18] = 18;
+                triangles[19] = 19;
+                triangles[20] = 20;
+                triangles[21] = 21;
+                triangles[22] = 22;
+                triangles[23] = 23;
+                uv[18] = new Vector2(0, 1);
+                uv[19] = new Vector2(1, 0);
+                uv[20] = new Vector2(0, 0);
+                uv[21] = new Vector2(0, 1);
+                uv[22] = new Vector2(1, 1);
+                uv[23] = new Vector2(1, 0);
+                break;
+            case enumQuad.EAGC_left:
+                vertices[24] = Point.E; //ECG
+                vertices[25] = Point.C;
+                vertices[26] = Point.G;
+                vertices[27] = Point.E; //EAC
+                vertices[28] = Point.A;
+                vertices[29] = Point.C;
+                triangles[24] = 24;
+                triangles[25] = 25;
+                triangles[26] = 26;
+                triangles[27] = 27;
+                triangles[28] = 28;
+                triangles[29] = 29;
+                uv[24] = new Vector2(0, 1);
+                uv[25] = new Vector2(1, 0);
+                uv[26] = new Vector2(0, 0);
+                uv[27] = new Vector2(0, 1);
+                uv[28] = new Vector2(1, 1);
+                uv[29] = new Vector2(1, 0);
+                break;
+            case enumQuad.FBDH_right:
+                vertices[30] = Point.B; //BHD
+                vertices[31] = Point.H;
+                vertices[32] = Point.D;
+                vertices[33] = Point.B; //BFH
+                vertices[34] = Point.F;
+                vertices[35] = Point.H;
+                triangles[30] = 30;
+                triangles[31] = 31;
+                triangles[32] = 32;
+                triangles[33] = 33;
+                triangles[34] = 34;
+                triangles[35] = 35;
+                uv[30] = new Vector2(0, 1);
+                uv[31] = new Vector2(1, 0);
+                uv[32] = new Vector2(0, 0);
+                uv[33] = new Vector2(0, 1);
+                uv[34] = new Vector2(1, 1);
+                uv[35] = new Vector2(1, 0);
+                break;
+        }
+    }
+}
 
+    
 
-//        _planeData.Mesh.Clear();
-//        _planeData.Mesh.SetVertices(verts);
-//        _planeData.Mesh.SetTriangles(indexes, 0);
-//        _planeData.Mesh.RecalculateNormals();
-//    }
-//}
